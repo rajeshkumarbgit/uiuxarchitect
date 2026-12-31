@@ -68,7 +68,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg p-1"
             aria-label="Go to home page"
           >
-            <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white font-bold text-lg shadow-soft group-hover:shadow-glow transition-all duration-300">
+            <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white font-semibold text-lg shadow-soft group-hover:shadow-glow transition-all duration-300">
               RK
             </span>
             <span className={`hidden sm:block text-sm font-semibold transition-colors ${showSolidHeader ? 'text-ink-700 dark:text-ink-200 group-hover:text-ink-900 dark:group-hover:text-white' : isDark ? 'text-ink-300 group-hover:text-white' : 'text-ink-700 group-hover:text-ink-950'}`}>

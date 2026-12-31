@@ -229,18 +229,18 @@ export default function Contact({ onNavigate }: ContactProps) {
   const mailtoFallback = `mailto:${contactInfo.email}?subject=${encodeURIComponent(`Portfolio enquiry: ${form.topic}`)}&body=${encodeURIComponent(form.message)}`;
 
   const fieldClass = (field?: Field) =>
-    `input-field rounded-2xl px-4 py-3 ${field && errorFor(field) ? 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/10' : ''}`;
+    `input-field rounded-xl px-4 py-3 ${field && errorFor(field) ? 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/10' : ''}`;
 
   return (
     <section className="pt-28 sm:pt-32 pb-20 px-6 sm:px-8 lg:px-12 bg-white dark:bg-ink-950 transition-colors duration-500">
       <div className="section-container">
         <header className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 rounded-full text-xs font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 rounded-md text-xs font-medium mb-4">
             <Mail className="w-3.5 h-3.5" />
             Contact
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink-900 dark:text-white tracking-tight mb-4">{content.title}</h1>
-          <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300 leading-[1.7]">{content.description}</p>
+          <h1 className="type-h1 text-ink-900 dark:text-white mb-4">{content.title}</h1>
+          <p className="type-subhead text-ink-600 dark:text-ink-300">{content.description}</p>
         </header>
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
@@ -252,7 +252,7 @@ export default function Contact({ onNavigate }: ContactProps) {
                   <div className="mx-auto w-16 h-16 rounded-full bg-success-50 dark:bg-success-500/15 flex items-center justify-center mb-5">
                     <CheckCircle2 className="w-8 h-8 text-success-600 dark:text-success-400" />
                   </div>
-                  <h2 className="text-2xl font-semibold text-ink-900 dark:text-white mb-2">{content.successTitle}</h2>
+                  <h2 className="type-h2 text-ink-900 dark:text-white mb-2">{content.successTitle}</h2>
                   <p className="text-ink-600 dark:text-ink-300 max-w-md mx-auto leading-[1.7] mb-8">
                     {content.successMessage.replace('{email}', form.email)}
                   </p>
@@ -267,7 +267,7 @@ export default function Contact({ onNavigate }: ContactProps) {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div>
-                    <h2 className="text-xl font-semibold text-ink-900 dark:text-white">{content.formTitle}</h2>
+                    <h2 className="type-h3 text-ink-900 dark:text-white">{content.formTitle}</h2>
                     <p className="text-sm text-ink-500 dark:text-ink-400 mt-1">{content.formDescription}</p>
                   </div>
 
@@ -279,7 +279,7 @@ export default function Contact({ onNavigate }: ContactProps) {
                         return (
                           <label
                             key={topic}
-                            className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full border text-sm font-medium cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-brand-500 ${
+                            className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-lg border text-sm font-medium cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-brand-500 ${
                               selected
                                 ? 'bg-brand-50 dark:bg-brand-500/15 border-brand-200 dark:border-brand-500/40 text-brand-700 dark:text-brand-200'
                                 : 'border-ink-200 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800'
@@ -391,7 +391,7 @@ export default function Contact({ onNavigate }: ContactProps) {
                   {captcha.enabled && <div ref={captchaRef} className="min-h-[65px]" />}
 
                   {status === 'error' && (
-                    <div role="alert" className="flex items-start gap-3 p-4 rounded-2xl bg-danger-50 dark:bg-danger-500/10 border border-danger-100 dark:border-danger-500/30">
+                    <div role="alert" className="flex items-start gap-3 p-4 rounded-xl bg-danger-50 dark:bg-danger-500/10 border border-danger-100 dark:border-danger-500/30">
                       <AlertCircle className="w-5 h-5 text-danger-600 dark:text-danger-400 flex-shrink-0 mt-0.5" />
                       <div className="text-sm text-ink-700 dark:text-ink-200">
                         <p>{errorMessage}</p>
@@ -457,7 +457,7 @@ export default function Contact({ onNavigate }: ContactProps) {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium text-brand-600 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-500/10 transition-colors"
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium text-brand-600 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-500/10 transition-colors"
                     aria-label="Copy email address"
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -524,7 +524,7 @@ export default function Contact({ onNavigate }: ContactProps) {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-ink-200 dark:border-ink-700 text-sm font-medium text-ink-700 dark:text-ink-200 hover:bg-ink-50 dark:hover:bg-ink-800 transition-colors"
+                        className="inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-ink-200 dark:border-ink-700 text-sm font-medium text-ink-700 dark:text-ink-200 hover:bg-ink-50 dark:hover:bg-ink-800 transition-colors"
                       >
                         <Icon className="w-4 h-4" />
                         {link.platform}

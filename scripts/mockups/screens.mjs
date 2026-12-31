@@ -4,8 +4,8 @@ const platformNav = (on) => [
   { i: 'dashboard', t: 'Overview' },
   { i: 'account_tree', t: 'Workflow Manager' },
   { i: 'calendar_month', t: 'Scheduler' },
-  { i: 'rocket_launch', t: 'MOP Launcher' },
-  { i: 'monitor_heart', t: 'MOP Monitor', n: '2' },
+  { i: 'rocket_launch', t: 'Procedure Launcher' },
+  { i: 'monitor_heart', t: 'Procedure Monitor', n: '2' },
   { sec: 'Platform' },
   { i: 'shield', t: 'Security' },
   { i: 'speed', t: 'Performance' },
@@ -16,12 +16,12 @@ const platformNav = (on) => [
 
 function workflowDashboard() {
   const rows = [
-    ['5G RAN parameter rollout', 'RAN · Chennai North', chip('Running', 'info'), 68, 'A. Virtanen', '2 min ago'],
-    ['Core firewall policy update', 'Core · Helsinki DC2', chip('Awaiting approval', 'warn'), 40, 'M. Laurent', '12 min ago'],
+    ['5G RAN parameter rollout', 'RAN · Metro North', chip('Running', 'info'), 68, 'A. Novak', '2 min ago'],
+    ['Core firewall policy update', 'Core · Frankfurt DC2', chip('Awaiting approval', 'warn'), 40, 'M. Laurent', '12 min ago'],
     ['Transport link migration', 'Transport · Sydney', chip('Completed', 'ok'), 100, 'J. Carter', '28 min ago'],
     ['Cell site software upgrade', 'RAN · Dallas West', chip('Running', 'info'), 22, 'R. Kumar', '41 min ago'],
     ['Backhaul QoS profile change', 'Transport · Lyon', chip('Failed · rolled back', 'err'), 55, 'C. Dubois', '1 h ago'],
-    ['Licence capacity expansion', 'Core · Espoo', chip('Scheduled', ''), 0, 'S. Mäkinen', 'Tonight 01:00'],
+    ['Licence capacity expansion', 'Core · Toronto', chip('Scheduled', ''), 0, 'S. Becker', 'Tonight 01:00'],
     ['Alarm correlation rule update', 'Assurance · Sydney', chip('Automated', 'vio'), 84, 'Auto', '1 h ago'],
     ['VLAN provisioning batch', 'Transport · Austin', chip('Completed', 'ok'), 100, 'D. Moore', '2 h ago'],
   ];
@@ -45,7 +45,7 @@ function workflowDashboard() {
     <div class="card" style="width:300px;flex:none">
       <div class="ch"><h3>Needs your action</h3><span class="r chip err" style="height:20px">3</span></div>
       ${[
-        ['warn', 'gavel', 'Approve firewall policy', 'Core · Helsinki DC2'],
+        ['warn', 'gavel', 'Approve firewall policy', 'Core · Frankfurt DC2'],
         ['err', 'replay', 'Review rollback report', 'Transport · Lyon'],
         ['info', 'smart_toy', 'AI suggests retry window', 'RAN · Dallas West'],
       ].map(([k, i, t, s]) => `<div class="row" style="gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><div class="pill-ic chip ${k}" style="height:34px;padding:0">${ic(i)}</div><div style="min-width:0"><div style="font-weight:500">${t}</div><div class="muted" style="font-size:11.5px">${s}</div></div></div>`).join('')}
@@ -98,7 +98,7 @@ function componentPanel(dark) {
     <div class="row" style="align-items:center"><div style="font-size:17px;font-weight:600">Components</div><span class="chip ${dark ? 'out' : 'sel'}" style="margin-left:auto">${ic(dark ? 'dark_mode' : 'light_mode')}${dark ? 'Dark' : 'Light'} theme</span></div>
     <div class="row" style="gap:10px;flex-wrap:wrap"><div class="btn f">${ic('play_arrow')}Run workflow</div><div class="btn t">Schedule</div><div class="btn o">Cancel</div></div>
     <div class="row" style="gap:8px;flex-wrap:wrap">${chip('Automated', 'vio')}${chip('In review', 'warn')}${chip('Approved', 'ok')}${chip('Running', 'info')}${chip('Failed', 'err')}</div>
-    <div class="row" style="gap:12px"><div style="flex:1"><div class="lbl">Target site</div><div class="input">${ic('cell_tower')}Chennai North · 42 cells</div></div><div style="flex:1"><div class="lbl">Maintenance window</div><div class="input">${ic('schedule')}Tonight, 01:00 – 04:00</div></div></div>
+    <div class="row" style="gap:12px"><div style="flex:1"><div class="lbl">Target site</div><div class="input">${ic('cell_tower')}Metro North · 42 cells</div></div><div style="flex:1"><div class="lbl">Maintenance window</div><div class="input">${ic('schedule')}Tonight, 01:00 – 04:00</div></div></div>
     <div class="card" style="padding:6px 6px">
       <table><tr><th>Step</th><th>Status</th><th>Duration</th></tr>
         <tr><td>Pre-checks</td><td>${chip('Passed', 'ok')}</td><td class="muted">00:42</td></tr>
@@ -115,10 +115,10 @@ const ds_components = page(bg.blue, `<div style="position:absolute;inset:70px 90
 function schedulerBody() {
   const hours = ['18:00', '20:00', '22:00', '00:00', '02:00', '04:00', '06:00'];
   const lanes = [
-    ['RAN · Chennai', [[8, 30, 'info', 'Parameter rollout · 42 cells'], [62, 22, 'vio', 'Auto health check']]],
+    ['RAN · Metro North', [[8, 30, 'info', 'Parameter rollout · 42 cells'], [62, 22, 'vio', 'Auto health check']]],
     ['RAN · Dallas', [[30, 40, 'info', 'Cell site software upgrade']]],
-    ['Core · Helsinki', [[44, 26, 'warn', 'Firewall policy · approval needed']]],
-    ['Core · Espoo', [[52, 34, 'teal', 'Licence capacity expansion']]],
+    ['Core · Frankfurt', [[44, 26, 'warn', 'Firewall policy · approval needed']]],
+    ['Core · Toronto', [[52, 34, 'teal', 'Licence capacity expansion']]],
     ['Transport · Sydney', [[4, 18, 'ok', 'Link migration ✓'], [70, 22, 'info', 'Fibre route test']]],
     ['Transport · Lyon', [[20, 24, 'err', 'QoS change · rolled back'], [58, 20, 'info', 'Retry (AI suggested)']]],
     ['Assurance · Global', [[0, 100, 'vio', 'Continuous alarm correlation (automated)']]],
@@ -146,11 +146,11 @@ function mopMonitorBody() {
   return `<div class="row" style="flex:1;min-height:0">
     <div class="card" style="width:300px;flex:none;padding:10px">
       <div class="ch" style="padding:6px 6px 0"><h3>Running procedures</h3></div>
-      ${[['5G RAN parameter rollout', 'Chennai North', 'info', 68, true], ['Cell site software upgrade', 'Dallas West', 'info', 22], ['Firewall policy update', 'Helsinki DC2', 'warn', 40], ['QoS profile change', 'Lyon', 'err', 55], ['Licence capacity expansion', 'Espoo', 'info', 8], ['VLAN provisioning batch', 'Austin', 'ok', 100]]
+      ${[['5G RAN parameter rollout', 'Metro North', 'info', 68, true], ['Cell site software upgrade', 'Dallas West', 'info', 22], ['Firewall policy update', 'Frankfurt DC2', 'warn', 40], ['QoS profile change', 'Lyon', 'err', 55], ['Licence capacity expansion', 'Toronto', 'info', 8], ['VLAN provisioning batch', 'Austin', 'ok', 100]]
         .map(([t, s, k, p, on]) => `<div style="padding:12px;border-radius:12px;${on ? 'background:var(--p-c)' : ''};margin-bottom:4px"><div class="row" style="justify-content:space-between;align-items:center"><div style="font-weight:500">${t}</div></div><div class="muted" style="font-size:11.5px;margin:4px 0 8px">${s}</div><div class="bar"><b style="width:${p}%;background:var(--${k === 'info' ? 'p' : k})"></b></div></div>`).join('')}
     </div>
     <div class="col" style="flex:1;min-width:0">
-      <div class="card"><div class="row" style="align-items:center;gap:14px"><div class="pill-ic chip info" style="height:44px;width:44px;padding:0">${ic('rocket_launch')}</div><div><div style="font-size:16px;font-weight:600">5G RAN parameter rollout</div><div class="muted">MOP-2291 · Chennai North · started 01:02</div></div>
+      <div class="card"><div class="row" style="align-items:center;gap:14px"><div class="pill-ic chip info" style="height:44px;width:44px;padding:0">${ic('rocket_launch')}</div><div><div style="font-size:16px;font-weight:600">5G RAN parameter rollout</div><div class="muted">PRC-2291 · Metro North · started 01:02</div></div>
         <div class="row" style="margin-left:auto;gap:8px"><div class="btn o s">${ic('pause')}Pause</div><div class="btn o s" style="color:var(--err)">${ic('undo')}Roll back</div></div></div></div>
       <div class="row" style="flex:1;min-height:0">
         <div class="card" style="flex:1"><div class="ch"><h3>Steps</h3><span class="r chip info">Step 3 of 5</span></div>
@@ -163,24 +163,24 @@ function mopMonitorBody() {
           <div><span style="color:#7ee787">01:02:11</span> pre-check alarms … OK (0 critical)</div>
           <div><span style="color:#7ee787">01:02:40</span> pre-check KPI baseline stored</div>
           <div><span style="color:#7ee787">01:03:05</span> lock 42/42 cells … OK</div>
-          <div><span style="color:#79c0ff">01:04:12</span> apply paramSet v7 → CHN-N-0142</div>
-          <div><span style="color:#79c0ff">01:04:15</span> apply paramSet v7 → CHN-N-0143</div>
-          <div><span style="color:#79c0ff">01:04:19</span> apply paramSet v7 → CHN-N-0151</div>
-          <div><span style="color:#e3b341">01:04:22</span> retry CHN-N-0158 (timeout 1/3)</div>
-          <div><span style="color:#79c0ff">01:04:30</span> apply paramSet v7 → CHN-N-0158 … OK</div>
-          <div><span style="color:#79c0ff">01:04:34</span> apply paramSet v7 → CHN-N-0160</div>
-          <div><span style="color:#79c0ff">01:04:37</span> apply paramSet v7 → CHN-N-0161</div>
+          <div><span style="color:#79c0ff">01:04:12</span> apply paramSet v7 → SITE-N-0142</div>
+          <div><span style="color:#79c0ff">01:04:15</span> apply paramSet v7 → SITE-N-0143</div>
+          <div><span style="color:#79c0ff">01:04:19</span> apply paramSet v7 → SITE-N-0151</div>
+          <div><span style="color:#e3b341">01:04:22</span> retry SITE-N-0158 (timeout 1/3)</div>
+          <div><span style="color:#79c0ff">01:04:30</span> apply paramSet v7 → SITE-N-0158 … OK</div>
+          <div><span style="color:#79c0ff">01:04:34</span> apply paramSet v7 → SITE-N-0160</div>
+          <div><span style="color:#79c0ff">01:04:37</span> apply paramSet v7 → SITE-N-0161</div>
           <div><span style="color:#d2a8ff">01:04:40</span> ai.monitor: KPIs within baseline ±2%</div>
-          <div><span style="color:#79c0ff">01:04:44</span> apply paramSet v7 → CHN-N-0163</div>
-          <div><span style="color:#79c0ff">01:04:48</span> apply paramSet v7 → CHN-N-0170</div>
+          <div><span style="color:#79c0ff">01:04:44</span> apply paramSet v7 → SITE-N-0163</div>
+          <div><span style="color:#79c0ff">01:04:48</span> apply paramSet v7 → SITE-N-0170</div>
           <div><span style="color:#79c0ff">01:04:51</span> progress 29/42 cells</div>
           <div style="color:#8b949e">▍</div>
         </div>
       </div>
     </div></div>`;
 }
-const ds_monitor = page(bg.blue, win({ x: 160, y: 70, w: 1280, h: 860, url: 'automation.example.net/mop-monitor/MOP-2291' },
-  shell({ brand: 'Network Automation', nav: platformNav('MOP Monitor'), crumb: 'Operations', title: 'MOP Monitor', body: mopMonitorBody() })));
+const ds_monitor = page(bg.blue, win({ x: 160, y: 70, w: 1280, h: 860, url: 'automation.example.net/procedure-monitor/PRC-2291' },
+  shell({ brand: 'Network Automation', nav: platformNav('Procedure Monitor'), crumb: 'Operations', title: 'Procedure Monitor', body: mopMonitorBody() })));
 
 
 import { more } from './screens2.mjs';

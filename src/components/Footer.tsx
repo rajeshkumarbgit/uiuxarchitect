@@ -28,10 +28,10 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-7">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white font-bold text-base">
+              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white font-semibold text-base">
                 RK
               </span>
-              <h3 className="text-base font-bold">Rajesh Kumar</h3>
+              <h3 className="text-base font-semibold">Rajesh Kumar</h3>
             </div>
             <p className="text-ink-400 text-sm leading-[1.7] max-w-xs">
               Product Design Lead and UI/UX & Frontend Architect with 20+ years in enterprise and telecom software.

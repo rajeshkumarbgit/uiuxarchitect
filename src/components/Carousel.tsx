@@ -135,7 +135,7 @@ export default function Carousel({ items, autoPlay = false, interval = 5000, cla
     <div className={`relative w-full ${className}`}>
       <div
         ref={containerRef}
-        className={`relative aspect-[16/10] max-h-[640px] w-full overflow-hidden rounded-4xl bg-ink-100 dark:bg-ink-800 ring-1 ring-ink-900/5 dark:ring-white/10 select-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+        className={`relative aspect-[16/10] max-h-[640px] w-full overflow-hidden rounded-xl bg-ink-100 dark:bg-ink-800 ring-1 ring-ink-900/5 dark:ring-white/10 select-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -175,7 +175,7 @@ export default function Carousel({ items, autoPlay = false, interval = 5000, cla
                   draggable={false}
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ink-950/80 via-ink-950/30 to-transparent px-5 pt-16 pb-5 sm:px-8 sm:pb-7">
-                  <h3 className="text-base sm:text-2xl font-semibold text-white sm:mb-1.5 tracking-tight">{item.title}</h3>
+                  <h3 className="type-h4 sm:text-[1.75rem] sm:leading-[1.25] sm:tracking-[-0.02em] text-white sm:mb-1.5">{item.title}</h3>
                   <p className="hidden sm:block text-ink-100 text-sm leading-[1.7] max-w-3xl line-clamp-2">{item.description}</p>
                 </div>
               </div>

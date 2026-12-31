@@ -15,13 +15,13 @@ const asset = (name) => {
 function triageBody() {
   const alarms = [
     ['err', 'Link down', 'TRN-0412 · Guindy', '02:14', true],
-    ['err', 'Loss of signal', 'CHN-N-0158 · Kilpauk', '02:14'],
+    ['err', 'Loss of signal', 'SITE-N-0158 · Kilpauk', '02:14'],
     ['warn', 'High BER', 'TRN-0409 · Adyar', '02:13'],
-    ['warn', 'Cell unavailable', 'CHN-N-0163 · Egmore', '02:15'],
-    ['warn', 'Cell unavailable', 'CHN-N-0171 · Adyar', '02:15'],
+    ['warn', 'Cell unavailable', 'SITE-N-0163 · Egmore', '02:15'],
+    ['warn', 'Cell unavailable', 'SITE-N-0171 · Adyar', '02:15'],
     ['info', 'Threshold crossed', 'CORE-DC2 · Latency', '02:16'],
-    ['warn', 'Cell unavailable', 'CHN-N-0177 · T. Nagar', '02:16'],
-    ['info', 'Power alarm cleared', 'CHN-N-0190 · Porur', '02:11'],
+    ['warn', 'Cell unavailable', 'SITE-N-0177 · T. Nagar', '02:16'],
+    ['info', 'Power alarm cleared', 'SITE-N-0190 · Riverside', '02:11'],
   ];
   return `<div class="row" style="flex:1;min-height:0">
     <div class="card" style="width:300px;flex:none;padding:10px">
@@ -83,9 +83,9 @@ const pt_proto = page('#2c2c2c', `
 const surveyNav = (on) => `<div class="pnav">${[['assignment', 'Jobs'], ['photo_camera', 'Capture'], ['sync', 'Sync'], ['person', 'Me']].map(([i, t]) => `<div class="${t === on ? 'on' : ''}">${ic(i, t === on ? 'f' : '')}${t}</div>`).join('')}</div>`;
 const offline = `<div class="row" style="align-items:center;gap:8px;margin:0 14px;padding:8px 12px;border-radius:12px;background:var(--warn-c);color:var(--warn);font-size:12px;font-weight:500">${ic('cloud_off')}Offline · changes saved on this phone</div>`;
 const surveyJobs = () => `<div class="ptop"><div><div class="muted" style="font-size:12px">Today · 4 sites</div><h2>Site surveys</h2></div></div>${offline}
-  <div class="pbody" style="padding-top:10px">${[['CHN-N-0201', 'Velachery', 'In progress', 'info', 60], ['CHN-N-0205', 'Avadi', 'Not started', '', 0], ['CHN-N-0190', 'Porur', 'Done · waiting to sync', 'ok', 100], ['TRN-0388', 'Tambaram', 'Not started', '', 0]]
+  <div class="pbody" style="padding-top:10px">${[['SITE-N-0201', 'Velachery', 'In progress', 'info', 60], ['SITE-N-0205', 'Avadi', 'Not started', '', 0], ['SITE-N-0190', 'Riverside', 'Done · waiting to sync', 'ok', 100], ['TRN-0388', 'Tambaram', 'Not started', '', 0]]
     .map(([id, s, st, k, p]) => `<div class="card" style="padding:12px 14px;border-radius:18px"><div class="row" style="align-items:center"><div style="font-weight:600">${id}</div><span class="muted" style="margin-left:6px">· ${s}</span></div><div class="row" style="align-items:center;gap:8px;margin-top:8px">${chip(st, k)}<div class="bar" style="flex:1"><b style="width:${p}%;background:var(--${k || 'line'})"></b></div></div></div>`).join('')}</div>${surveyNav('Jobs')}`;
-const surveyChecklist = () => `<div class="ptop">${ic('arrow_back')}<div><div class="muted" style="font-size:12px">CHN-N-0201 · Velachery</div><h2 style="font-size:18px">Cabinet & power</h2></div></div>
+const surveyChecklist = () => `<div class="ptop">${ic('arrow_back')}<div><div class="muted" style="font-size:12px">SITE-N-0201 · Velachery</div><h2 style="font-size:18px">Cabinet & power</h2></div></div>
   <div class="pbody">
     <div class="bar" style="height:6px"><b style="width:60%"></b></div><div class="muted" style="font-size:12px">6 of 10 checks</div>
     ${[['Cabinet door seal intact', 1], ['Battery voltage ≥ 48 V', 1], ['Earthing cable secured', 0]].map(([t, d]) => `<div class="card" style="padding:12px 14px;border-radius:16px;display:flex;align-items:center;gap:10px"><span class="ms f" style="color:var(--${d ? 'ok' : 'tx3'})">${d ? 'check_circle' : 'radio_button_unchecked'}</span><span style="flex:1">${t}</span>${d ? '' : `<span class="chip warn" style="height:22px">Photo</span>`}</div>`).join('')}
@@ -140,7 +140,7 @@ const fl_cover = page('#f4f4f2', approvalBoard());
 function journeyMap() {
   const stages = ['Request', 'Review', 'Schedule', 'Execute', 'Verify'];
   const rows = [
-    ['Actions', ['Fills change form', 'Checks plan & risk', 'Books window', 'Runs MOP on site', 'Compares KPIs']],
+    ['Actions', ['Fills change form', 'Checks plan & risk', 'Books window', 'Runs procedure on site', 'Compares KPIs']],
     ['Thinking', ['“Which template?”', '“Is this safe tonight?”', '“Any conflicts?”', '“Am I cleared?”', '“Did it work?”']],
     ['Pain points', ['Form has 40 fields', 'Risk unclear', 'Clashes found late', 'Approval not visible', 'Manual KPI check']],
     ['Opportunities', ['Templates prefill 80%', 'Risk score up front', 'Conflict check on save', 'Approval on mobile', 'Auto KPI compare']],

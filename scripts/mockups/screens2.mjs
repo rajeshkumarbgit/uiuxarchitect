@@ -11,10 +11,10 @@ const actionCard = (k, state, title, site, time, cta) => `<div class="card" styl
   <div class="row" style="gap:8px"><div class="btn f s" style="flex:1">${cta}</div><div class="btn o s">${ic('more_horiz')}</div></div></div>`;
 
 const phoneCockpit = () => `
-  <div class="ptop"><div><div class="muted" style="font-size:12px">Thu 9 Oct · Chennai North</div><h2>Cockpit</h2></div><div class="av" style="margin-left:auto">RK</div></div>
+  <div class="ptop"><div><div class="muted" style="font-size:12px">Thu 9 Oct · Metro North</div><h2>Cockpit</h2></div><div class="av" style="margin-left:auto">RK</div></div>
   <div class="pbody">
     <div class="row" style="gap:6px">${chip('Needs action · 4', 'sel', false)}${chip('In progress', 'out', false)}${chip('Today', 'out', false)}</div>
-    ${actionCard('warn', 'Approval needed', 'Swap radio unit · CHN-N-0142', 'Site 0142 · Anna Nagar', '01:00 – 03:00', 'Review')}
+    ${actionCard('warn', 'Approval needed', 'Swap radio unit · SITE-N-0142', 'Site 0142 · Anna Nagar', '01:00 – 03:00', 'Review')}
     ${actionCard('err', 'Blocked', 'Site access not confirmed', 'Site 0158 · Kilpauk', 'Starts in 25 min', 'Call site lead')}
     ${actionCard('info', 'Ready to start', 'Antenna tilt adjustment', 'Site 0163 · Egmore', '03:30 – 04:30', 'Start')}
   </div>${pnav('Cockpit')}`;
@@ -62,7 +62,7 @@ function cockpitDesktop() {
   return shell({
     brand: 'Field Operations', brandIcon: 'cell_tower', crumb: 'Change coordination', title: 'Cockpit',
     nav: [{ i: 'dashboard', t: 'Cockpit', on: true }, { i: 'swap_horiz', t: 'Changes', n: '4' }, { i: 'groups', t: 'Crews' }, { i: 'cell_tower', t: 'Sites' }, { i: 'map', t: 'Map' }, { sec: 'Insights' }, { i: 'bar_chart', t: 'Reports' }],
-    actions: `<div class="row" style="gap:8px;margin-left:18px">${chip('Tonight', 'sel', false)}${chip('Chennai region', 'out', false)}</div>`,
+    actions: `<div class="row" style="gap:8px;margin-left:18px">${chip('Tonight', 'sel', false)}${chip('North region', 'out', false)}</div>`,
     body: `
     <div class="g" style="grid-template-columns:repeat(4,1fr)">
       <div class="card kpi" style="background:var(--warn-c);border-color:transparent"><div class="l" style="color:var(--warn)">${ic('priority_high')}Needs action</div><div class="v">4</div><div class="d">1 blocked · 3 approvals</div></div>
@@ -71,9 +71,9 @@ function cockpitDesktop() {
       <div class="card kpi"><div class="l">${ic('groups')}Crews on site</div><div class="v">5 / 6</div><div class="d">Crew D en route</div></div>
     </div>
     <div class="row" style="flex:1;min-height:0">
-      ${col('Needs action', 'warn', 4, [['Swap radio unit', 'CHN-N-0142 · Anna Nagar', '01:00 – 03:00', chip('Approval', 'warn')], ['Site access not confirmed', 'CHN-N-0158 · Kilpauk', 'in 25 min', chip('Blocked', 'err')], ['Firewall rule change', 'Core · DC2', '02:00 – 02:30', chip('Approval', 'warn')], ['Crew D delayed', 'CHN-N-0201 · Velachery', 'ETA 01:40', chip('At risk', 'err')]])}
-      ${col('In progress', 'info', 7, [['Antenna tilt adjustment', 'CHN-N-0163 · Egmore', 'Step 2 of 4'], ['Fibre splice repair', 'TRN-0412 · Guindy', 'Step 3 of 5'], ['Battery replacement', 'CHN-N-0171 · Adyar', 'Step 1 of 3'], ['Cabinet inspection', 'CHN-N-0177 · T. Nagar', 'Step 2 of 2']])}
-      ${col('Scheduled', '', 18, [['Software upgrade batch', '12 sites · Chennai North', '03:30'], ['Power audit', 'CHN-N-0190 · Porur', '04:00'], ['Microwave link swap', 'TRN-0388 · Tambaram', '05:00'], ['Generator test', 'CHN-N-0205 · Avadi', '05:30']])}
+      ${col('Needs action', 'warn', 4, [['Swap radio unit', 'SITE-N-0142 · Anna Nagar', '01:00 – 03:00', chip('Approval', 'warn')], ['Site access not confirmed', 'SITE-N-0158 · Kilpauk', 'in 25 min', chip('Blocked', 'err')], ['Firewall rule change', 'Core · DC2', '02:00 – 02:30', chip('Approval', 'warn')], ['Crew D delayed', 'SITE-N-0201 · Velachery', 'ETA 01:40', chip('At risk', 'err')]])}
+      ${col('In progress', 'info', 7, [['Antenna tilt adjustment', 'SITE-N-0163 · Egmore', 'Step 2 of 4'], ['Fibre splice repair', 'TRN-0412 · Guindy', 'Step 3 of 5'], ['Battery replacement', 'SITE-N-0171 · Adyar', 'Step 1 of 3'], ['Cabinet inspection', 'SITE-N-0177 · T. Nagar', 'Step 2 of 2']])}
+      ${col('Scheduled', '', 18, [['Software upgrade batch', '12 sites · Metro North', '03:30'], ['Power audit', 'SITE-N-0190 · Riverside', '04:00'], ['Microwave link swap', 'TRN-0388 · Tambaram', '05:00'], ['Generator test', 'SITE-N-0205 · Avadi', '05:30']])}
     </div>`,
   });
 }
@@ -106,7 +106,7 @@ function flowCanvas() {
     ${node(225, 275, 'vio', 'auto_awesome', 'AI: suggest configuration', 'Ops assistant · confidence 91%', chip('In review', 'warn'), true)}
     ${node(180, 430, 'warn', 'front_hand', 'Human approval', 'Required below 95% confidence', chip('Waiting · M. Laurent', 'warn'))}
     ${node(490, 430, 'out', 'bolt', 'Auto-run', 'Only at ≥ 95% confidence', `<span class="muted" style="font-size:11.5px">Skipped for this run</span>`)}
-    ${node(225, 580, 'teal', 'rocket_launch', 'Execute MOP', 'Apply + verify, auto rollback', '')}
+    ${node(225, 580, 'teal', 'rocket_launch', 'Execute procedure', 'Apply + verify, auto rollback', '')}
   </div>`;
 }
 
@@ -137,13 +137,13 @@ function approvalsBody() {
     ['Suggest QoS profile', 'Transport · Lyon', chip('AI', 'vio'), chip('In review', 'warn'), '—', '2 min'],
     ['Restart line card', 'Core · DC2', chip('Rule', 'info'), chip('Automated', 'vio'), 'System', '9 min'],
     ['Reroute traffic via ring B', 'Transport · Sydney', chip('AI', 'vio'), chip('Approved', 'ok'), 'J. Carter', '14 min'],
-    ['Increase alarm threshold', 'Assurance · Global', chip('AI', 'vio'), chip('Overridden', 'info'), 'A. Virtanen', '31 min'],
+    ['Increase alarm threshold', 'Assurance · Global', chip('AI', 'vio'), chip('Overridden', 'info'), 'A. Novak', '31 min'],
     ['Rollback config v6', 'RAN · Dallas', chip('Rule', 'info'), chip('Automated', 'vio'), 'System', '48 min'],
-    ['Open field ticket', 'RAN · Chennai', chip('Person', ''), chip('Approved', 'ok'), 'R. Kumar', '1 h'],
-    ['Disable unused port', 'Core · Espoo', chip('AI', 'vio'), chip('Rejected', 'err'), 'S. Mäkinen', '2 h'],
+    ['Open field ticket', 'RAN · Metro North', chip('Person', ''), chip('Approved', 'ok'), 'R. Kumar', '1 h'],
+    ['Disable unused port', 'Core · Toronto', chip('AI', 'vio'), chip('Rejected', 'err'), 'S. Becker', '2 h'],
     ['Scale alarm collectors', 'Assurance · Sydney', chip('Rule', 'info'), chip('Automated', 'vio'), 'System', '3 h'],
     ['Adjust handover margin', 'RAN · Austin', chip('AI', 'vio'), chip('Approved', 'ok'), 'D. Moore', '4 h'],
-    ['Pause batch upgrade', 'RAN · Chennai', chip('Person', ''), chip('Overridden', 'info'), 'R. Kumar', '5 h'],
+    ['Pause batch upgrade', 'RAN · Metro North', chip('Person', ''), chip('Overridden', 'info'), 'R. Kumar', '5 h'],
   ];
   return `<div class="row" style="flex:1;min-height:0">
     <div class="card" style="flex:1;min-width:0"><div class="ch"><h3>Action log</h3><span class="sub">Every action shows who or what did it</span><div class="r row" style="gap:6px">${chip('All', 'sel', false)}${chip('Needs review · 3', 'out', false)}</div></div>
@@ -201,7 +201,7 @@ const up_cover = page(bg.night, win({ x: 160, y: 70, w: 1280, h: 860, url: 'port
 })));
 
 function portalHome() {
-  const apps = [['account_tree', 'info', 'Workflow Manager', 'Build and run network workflows'], ['calendar_month', 'teal', 'Scheduler', 'Plan maintenance windows'], ['rocket_launch', 'vio', 'MOP Launcher', 'Start approved procedures'], ['monitor_heart', 'err', 'MOP Monitor', 'Track running procedures'], ['cell_tower', 'ok', 'Field Operations', 'Cockpit for field changes'], ['bar_chart', 'warn', 'Reports', 'Performance and SLA reports']];
+  const apps = [['account_tree', 'info', 'Workflow Manager', 'Build and run network workflows'], ['calendar_month', 'teal', 'Scheduler', 'Plan maintenance windows'], ['rocket_launch', 'vio', 'Procedure Launcher', 'Start approved procedures'], ['monitor_heart', 'err', 'Procedure Monitor', 'Track running procedures'], ['cell_tower', 'ok', 'Field Operations', 'Cockpit for field changes'], ['bar_chart', 'warn', 'Reports', 'Performance and SLA reports']];
   return shell({
     brand: 'Operations Portal', brandIcon: 'grid_view', crumb: 'Good morning, Rajesh', title: 'Home', nav: portalNav('Home'),
     body: `<div class="row" style="flex:1;min-height:0">
@@ -213,7 +213,7 @@ function portalHome() {
       </div>
       <div class="col" style="width:300px;flex:none">
         <div class="card"><div class="ch"><h3>Platform status</h3></div>${[['Workflow engine', 'ok', 'Operational'], ['Scheduler', 'ok', 'Operational'], ['Inventory sync', 'warn', 'Delayed 5 min'], ['Notifications', 'ok', 'Operational']].map(([n, k, s]) => `<div class="row" style="align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:1">${n}</span>${chip(s, k)}</div>`).join('')}</div>
-        <div class="card" style="flex:1"><div class="ch"><h3>Recent</h3></div>${[['5G RAN parameter rollout', 'Workflow · 2 min ago'], ['Week 41 schedule', 'Scheduler · 1 h ago'], ['MOP-2291', 'Monitor · 1 h ago']].map(([t, s]) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-weight:500">${t}</div><div class="muted" style="font-size:11.5px">${s}</div></div>`).join('')}</div>
+        <div class="card" style="flex:1"><div class="ch"><h3>Recent</h3></div>${[['5G RAN parameter rollout', 'Workflow · 2 min ago'], ['Week 41 schedule', 'Scheduler · 1 h ago'], ['PRC-2291', 'Monitor · 1 h ago']].map(([t, s]) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-weight:500">${t}</div><div class="muted" style="font-size:11.5px">${s}</div></div>`).join('')}</div>
       </div></div>`,
   });
 }
@@ -288,8 +288,8 @@ function promptToUi() {
       <div style="flex:1;display:grid;place-items:center;padding:30px" class="dotbg">
         <div class="card" style="width:520px;padding:20px;border-radius:20px;box-shadow:0 20px 50px -20px rgba(15,23,42,.25)">
           <div class="row" style="align-items:center;margin-bottom:6px"><div style="font-weight:600;font-size:16px">Needs action tonight</div><span class="chip err" style="margin-left:auto">4</span></div>
-          <div class="muted" style="margin-bottom:12px">Chennai region · updated just now</div>
-          ${[['Swap radio unit', 'CHN-N-0142 · 01:00', 'warn', 'Approval', 'Review'], ['Site access not confirmed', 'CHN-N-0158 · in 25 min', 'err', 'Blocked', 'Call lead'], ['Firewall rule change', 'Core DC2 · 02:00', 'warn', 'Approval', 'Review'], ['Antenna tilt adjustment', 'CHN-N-0163 · 03:30', 'info', 'Ready', 'Start']]
+          <div class="muted" style="margin-bottom:12px">North region · updated just now</div>
+          ${[['Swap radio unit', 'SITE-N-0142 · 01:00', 'warn', 'Approval', 'Review'], ['Site access not confirmed', 'SITE-N-0158 · in 25 min', 'err', 'Blocked', 'Call lead'], ['Firewall rule change', 'Core DC2 · 02:00', 'warn', 'Approval', 'Review'], ['Antenna tilt adjustment', 'SITE-N-0163 · 03:30', 'info', 'Ready', 'Start']]
             .map(([t, s, k, c, a]) => `<div class="row" style="align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)"><div style="flex:1"><div style="font-weight:500">${t}</div><div class="muted" style="font-size:12px">${s}</div></div>${chip(c, k)}<div class="btn ${k === 'info' ? 'f' : 't'} s">${a}</div></div>`).join('')}
         </div></div>
     </div></div>`;
@@ -314,7 +314,7 @@ function intranetHome() {
         <div class="ch" style="margin:0 0 -4px"><h3>Your tools</h3><span class="r muted">Customize</span></div>
         <div class="g" style="grid-template-columns:repeat(3,1fr)">${apps.map(([i, k, t]) => `<div class="card" style="display:flex;align-items:center;gap:12px"><div class="pill-ic chip ${k}" style="height:42px;width:42px;padding:0">${ic(i)}</div><div style="font-weight:600">${t}</div></div>`).join('')}</div>
         <div class="card" style="flex:1"><div class="ch"><h3>News</h3><span class="r muted">See all</span></div>
-          ${[['#c2e7ff', 'GDC Chennai opens a new delivery floor', 'Facilities · 2 days ago'], ['#c4eed0', 'Quality week: share your improvement ideas', 'Quality office · 4 days ago'], ['#ffdbcb', 'Monthly newsletter — September edition', 'Communications · 1 week ago'], ['#e9ddff', 'New in Tools Gallery: report builder', 'Tools team · 2 weeks ago']]
+          ${[['#c2e7ff', 'Delivery centre opens a new floor', 'Facilities · 2 days ago'], ['#c4eed0', 'Quality week: share your improvement ideas', 'Quality office · 4 days ago'], ['#ffdbcb', 'Monthly newsletter — September edition', 'Communications · 1 week ago'], ['#e9ddff', 'New in Tools Gallery: report builder', 'Tools team · 2 weeks ago']]
             .map(([c, t, s]) => `<div class="row" style="gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)"><div style="width:64px;height:44px;border-radius:10px;background:${c}"></div><div><div style="font-weight:500">${t}</div><div class="muted" style="font-size:12px">${s}</div></div></div>`).join('')}</div>
       </div>
       <div class="col" style="flex:1;min-width:0">
@@ -371,7 +371,7 @@ function heroVisual(dark) {
     w: 1000, h: 1250,
     html: page(dark ? bg.night : bg.blue, `
       ${win({ x: 70, y: 80, w: 1150, h: 700, url: 'automation.example.net/workflows', dark }, shell({
-        brand: 'Network Automation', nav: [{ i: 'dashboard', t: 'Overview' }, { i: 'account_tree', t: 'Workflow Manager', on: true }, { i: 'calendar_month', t: 'Scheduler' }, { i: 'rocket_launch', t: 'MOP Launcher' }, { i: 'monitor_heart', t: 'MOP Monitor', n: '2' }],
+        brand: 'Network Automation', nav: [{ i: 'dashboard', t: 'Overview' }, { i: 'account_tree', t: 'Workflow Manager', on: true }, { i: 'calendar_month', t: 'Scheduler' }, { i: 'rocket_launch', t: 'Procedure Launcher' }, { i: 'monitor_heart', t: 'Procedure Monitor', n: '2' }],
         crumb: 'Operations', title: 'Workflow Manager',
         body: `<div class="g" style="grid-template-columns:repeat(3,1fr)">${[['account_tree', 'Active workflows', '128'], ['pending_actions', 'Awaiting approval', '6'], ['verified', 'Success rate', '98.4%']].map(([i, l, v]) => `<div class="card kpi"><div class="l">${ic(i)}${l}</div><div class="v">${v}</div></div>`).join('')}</div>
           <div class="card" style="flex:1"><div class="ch"><h3>Workflows</h3></div><table>${[['5G RAN parameter rollout', chip('Running', 'info'), 68], ['Core firewall policy update', chip('Awaiting approval', 'warn'), 40], ['Transport link migration', chip('Completed', 'ok'), 100], ['Backhaul QoS profile change', chip('Rolled back', 'err'), 55], ['Alarm correlation rule', chip('Automated', 'vio'), 84]].map(([n, c, p]) => `<tr><td style="font-weight:500">${n}</td><td>${c}</td><td><div class="bar"><b style="width:${p}%"></b></div></td></tr>`).join('')}</table></div>`,

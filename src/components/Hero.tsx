@@ -25,21 +25,21 @@ export default function Hero({ onNavigate }: HeroProps) {
       <div className="relative section-container w-full">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium animate-slide-up ${isDark ? 'glass-dark text-ink-300' : 'bg-white/80 backdrop-blur-xl border border-ink-200 text-ink-600 shadow-soft'}`}>
+            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium animate-slide-up ${isDark ? 'glass-dark text-ink-300' : 'bg-white/80 backdrop-blur-xl border border-ink-200 text-ink-600 shadow-soft'}`}>
               <span className="flex items-center justify-center w-5 h-5 rounded-full bg-brand-500/20">
                 <Sparkles className="w-3 h-3 text-brand-500" />
               </span>
               <span>{content.subtext.split('—')[0].trim()}</span>
             </div>
 
-            <h1 className={`text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.12] tracking-tight animate-slide-up ${isDark ? 'text-white' : 'text-ink-900'}`} style={{ animationDelay: '0.08s' }}>
+            <h1 className={`type-display animate-slide-up ${isDark ? 'text-white' : 'text-ink-900'}`} style={{ animationDelay: '0.08s' }}>
               <span className="block mb-2">Designing Systems.</span>
               <span className="block gradient-text">
                 Shipping Experiences.
               </span>
             </h1>
 
-            <p className={`text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-[1.7] animate-slide-up ${isDark ? 'text-ink-400' : 'text-ink-500'}`} style={{ animationDelay: '0.16s' }}>
+            <p className={`type-subhead max-w-2xl mx-auto lg:mx-0 animate-slide-up ${isDark ? 'text-ink-400' : 'text-ink-500'}`} style={{ animationDelay: '0.16s' }}>
               {content.description}
             </p>
 
@@ -49,7 +49,7 @@ export default function Hero({ onNavigate }: HeroProps) {
                   key={idx}
                   type="button"
                   onClick={() => onNavigate(cta.action)}
-                  className={`group inline-flex items-center px-6 py-3 text-sm font-medium rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 ${isDark ? 'focus:ring-offset-ink-950' : 'focus:ring-offset-ink-50'} ${
+                  className={`group inline-flex items-center px-6 py-3 text-sm font-medium rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 ${isDark ? 'focus:ring-offset-ink-950' : 'focus:ring-offset-ink-50'} ${
                     cta.variant === 'primary'
                       ? 'bg-brand-500 hover:bg-brand-600 text-white shadow-soft hover:shadow-glow focus:ring-brand-500'
                       : cta.variant === 'secondary'
@@ -73,9 +73,9 @@ export default function Hero({ onNavigate }: HeroProps) {
               {content.stats.map((stat, idx) => (
                 <div
                   key={idx}
-                  className={`group relative p-4 sm:p-5 rounded-3xl transition-all duration-500 hover:-translate-y-0.5 ${isDark ? 'bg-ink-900 border border-ink-800 hover:border-ink-700' : 'bg-white border border-ink-200/80 hover:shadow-card-hover'}`}
+                  className={`group relative p-4 sm:p-5 rounded-xl transition-all duration-500 hover:-translate-y-0.5 ${isDark ? 'bg-ink-900 border border-ink-800 hover:border-ink-700' : 'bg-white border border-ink-200/80 hover:shadow-card-hover'}`}
                 >
-                  <div className={`text-2xl sm:text-3xl font-bold mb-1 tracking-tight ${isDark ? 'text-white' : 'text-ink-900'}`}>
+                  <div className={`type-stat mb-1 ${isDark ? 'text-white' : 'text-ink-900'}`}>
                     {stat.value}
                   </div>
                   <div className={`text-xs sm:text-sm font-medium ${isDark ? 'text-ink-500' : 'text-ink-500'}`}>{stat.label}</div>
@@ -86,7 +86,7 @@ export default function Hero({ onNavigate }: HeroProps) {
 
           <div className="lg:col-span-5 animate-slide-up" style={{ animationDelay: '0.2s' }}>
             <figure className="max-w-md mx-auto lg:max-w-none">
-              <div className={`relative aspect-[4/5] rounded-4xl overflow-hidden shadow-elevated ring-1 ${isDark ? 'ring-white/10' : 'ring-ink-900/5'}`}>
+              <div className={`relative aspect-[4/5] rounded-xl overflow-hidden shadow-elevated ring-1 ${isDark ? 'ring-white/10' : 'ring-ink-900/5'}`}>
                 <img
                   src={heroVisualUrl}
                   alt="Collage of Rajesh Kumar's product work: an operations dashboard, a field-operations mobile app, design tokens and human-in-the-loop AI states"
