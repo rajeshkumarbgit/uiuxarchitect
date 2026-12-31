@@ -18,7 +18,7 @@ export default function PortfolioDetail({ projectSlug, onNavigate }: PortfolioDe
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-ink-950">
         <div className="text-center">
-          <p className="text-lg text-ink-600 dark:text-ink-400 mb-6">Project not found</p>
+          <p className="type-subhead text-ink-600 dark:text-ink-400 mb-6">Project not found</p>
           <button type="button" onClick={() => onNavigate('portfolio')} className="btn-primary">
             Back to Portfolio
           </button>
@@ -112,7 +112,7 @@ export default function PortfolioDetail({ projectSlug, onNavigate }: PortfolioDe
       {relatedProjects.length > 0 && (
         <div className="bg-gradient-to-b from-white to-ink-50/40 dark:from-ink-950 dark:to-ink-900/30 px-6 sm:px-8 lg:px-12 py-14 border-t border-ink-100 dark:border-ink-800 transition-colors duration-500">
           <div className="max-w-4xl mx-auto">
-            <h3 className="text-lg font-semibold text-ink-900 dark:text-white mb-5 tracking-tight">Related Projects</h3>
+            <h3 className="type-h3 text-ink-900 dark:text-white mb-5">Related Projects</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {relatedProjects.map((rp) => (
                 <button

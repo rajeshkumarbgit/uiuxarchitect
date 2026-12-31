@@ -55,11 +55,11 @@ export default function Portfolio({ onNavigate }: PortfolioProps) {
     <section className="min-h-screen pt-28 sm:pt-32 pb-20 px-6 sm:px-8 lg:px-12 bg-gradient-to-b from-ink-50/40 via-white to-white dark:from-ink-900/30 dark:via-ink-950 dark:to-ink-950 transition-colors duration-500">
       <div className="section-container">
         <div className="text-center mb-12 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-400 rounded-full text-xs font-medium mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-400 rounded-md text-xs font-medium mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             Explore My Work
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-900 dark:text-white mb-3 tracking-tight">
+          <h1 className="type-h1 text-ink-900 dark:text-white mb-3">
             {content.title}
           </h1>
           <p className="text-base text-ink-500 dark:text-ink-400 max-w-2xl mx-auto leading-[1.7]">{content.description}</p>
@@ -85,7 +85,7 @@ export default function Portfolio({ onNavigate }: PortfolioProps) {
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryClick(cat)}
-                className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-ink-950 ${
+                className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-ink-950 ${
                   selectedCategory === cat
                     ? 'bg-ink-900 dark:bg-white text-white dark:text-ink-900 shadow-soft'
                     : 'bg-white dark:bg-ink-900 text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white hover:bg-ink-50 dark:hover:bg-ink-800 border border-ink-200 dark:border-ink-700'
@@ -138,22 +138,22 @@ export default function Portfolio({ onNavigate }: PortfolioProps) {
                   
                   <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
                     {project.featured && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-brand-700 shadow-soft">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white/95 text-brand-700 shadow-soft">
                         <Award className="w-3 h-3" />
                         Featured
                       </span>
                     )}
                     {projectService.hasCaseStudy(project.slug) && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-ink-700 shadow-soft">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white/95 text-ink-700 shadow-soft">
                         <BookOpen className="w-3 h-3" />
                         Case study
                       </span>
                     )}
                     {project.kind === 'concept' && (
-                      <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-accent-700 shadow-soft">Concept</span>
+                      <span className="px-3 py-1.5 rounded-md text-xs font-semibold bg-white/95 text-accent-700 shadow-soft">Concept</span>
                     )}
                     {project.kind === 'personal' && (
-                      <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-accent-700 shadow-soft">Personal</span>
+                      <span className="px-3 py-1.5 rounded-md text-xs font-semibold bg-white/95 text-accent-700 shadow-soft">Personal</span>
                     )}
                   </div>
 
@@ -199,7 +199,7 @@ export default function Portfolio({ onNavigate }: PortfolioProps) {
 
                 <div className="p-5 space-y-3">
                   <div className="space-y-2">
-                    <h3 className="text-lg font-semibold text-ink-900 dark:text-white tracking-tight line-clamp-2">
+                    <h3 className="type-h3 text-ink-900 dark:text-white line-clamp-2">
                       {project.title}
                     </h3>
                     <p className="text-sm text-ink-500 dark:text-ink-400 leading-[1.7] line-clamp-2">{project.summary}</p>

@@ -17,7 +17,7 @@ export default function CaseStudyDetail({ caseStudySlug, onNavigate }: CaseStudy
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-ink-950">
         <div className="text-center">
-          <p className="text-lg text-ink-600 dark:text-ink-400 mb-6">Case study not found</p>
+          <p className="type-subhead text-ink-600 dark:text-ink-400 mb-6">Case study not found</p>
           <button type="button" onClick={() => onNavigate('case-studies')} className="btn-primary">
             Back to Case Studies
           </button>
